@@ -53,6 +53,12 @@
         {{ resource_clone.id | quote }}
       {% endif %}
       {% if resource_clone.meta_attrs[0].attrs | d([]) %}
+        {% if
+          'pcmk.resource.clone.meta-in-create.meta-keyword'
+          in __ha_cluster_pcs_capabilities
+        %}
+          meta
+        {% endif %}
         {% for attr in resource_clone.meta_attrs[0].attrs %}
           {{ attr.name | quote }}={{ attr.value | quote }}
         {% endfor %}
