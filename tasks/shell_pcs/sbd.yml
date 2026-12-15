@@ -203,6 +203,8 @@
           stonith-watchdog-timeout={{
             ha_cluster_sbd_enabled | ternary('', '0') }}
       changed_when: true
+      # Prevent a race condition caused by running pcs on a live CIB in parallel
+      throttle: 1
 
     # In case cib.xml just got created by the task above, fix its permissions.
     - name: Correct cib.xml ownership
