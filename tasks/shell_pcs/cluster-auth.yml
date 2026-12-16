@@ -4,7 +4,7 @@
   ansible.builtin.command:
     cmd: >
       pcs status pcsd --
-      {% for node in ansible_play_hosts %}
+      {% for node in ansible_play_hosts_all %}
         {{ hostvars[node].__ha_cluster_node_name | quote }}
       {% endfor %}
       {% if __ha_cluster_qdevice_model == "net" and __ha_cluster_qdevice_host %}
@@ -36,7 +36,7 @@
         # auth-ed.
         cmd: >
           pcs host auth -u hacluster --
-          {% for node in ansible_play_hosts %}
+          {% for node in ansible_play_hosts_all %}
             {{ hostvars[node].__ha_cluster_node_name | quote }}
             {% if hostvars[node].__ha_cluster_local_node.pcs_address | d("") %}
               addr={{ hostvars[node].__ha_cluster_local_node.pcs_address | quote }}
