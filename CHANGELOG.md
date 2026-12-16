@@ -1,6 +1,19 @@
 Changelog
 =========
 
+[1.33.1] - 2026-12-16
+--------------------
+
+### Bug Fixes
+
+- fix: creating clone resources with the latest pcs (#464)
+- fix: Fix a race condition (#466)
+
+### Other Changes
+
+- ci: bump github/codeql-action from 4.39.3 to 4.39.5 in the all-actions group (#462)
+- ci: install virtualenv<21.16 for the ansible-test py39 job (#465)
+
 [1.33.0] - 2026-11-23
 --------------------
 
